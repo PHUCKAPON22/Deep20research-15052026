@@ -1,207 +1,910 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WanderSiam | Tailormade Booking Form</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
-        .traveler-card { transition: all 0.3s ease; }
-        .warning-border { border-color: #ef4444 !important; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WanderSiam Deep Competitor Research — CEO Briefing</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0e17;--card:#111825;--card2:#0d1420;--border:#1a2540;--Sky: #40bbf0;--red:#e04050;--green:#30c060;--blue:#4090e0;--purple:#a060d0;--cyan:#40d0c0;--orange:#f0a030;--pink:#e060a0;--txt:#e0e6f0;--muted:#6a7a9a;--dim:#3a4a6a}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Sarabun',sans-serif;background:var(--bg);color:var(--txt);line-height:1.7}
+.container{max-width:1300px;margin:0 auto;padding:16px}
+.header{text-align:center;padding:48px 16px 28px;position:relative}
+.header::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:200px;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.header h1{font-size:2.4em;font-weight:800;background:linear-gradient(135deg, #40bbf0,#e8a020);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.2}
+.header .sub{color:var(--muted);font-size:1em;margin-top:8px}
+.header .badge{display:inline-block;margin-top:14px;padding:6px 20px;background:rgba(240,192,64,.08);border:1px solid rgba(240,192,64,.25);border-radius:20px;font-size:.8em;color:var(--gold);font-family:'JetBrains Mono',monospace}
+
+.toc{display:flex;gap:8px;justify-content:center;margin:20px 0 28px;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);padding:12px 0;z-index:100;border-bottom:1px solid var(--border)}
+.tab{padding:8px 18px;border-radius:18px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;font-size:13px;font-weight:600;font-family:inherit;transition:.2s}
+.tab.active{border-color:var(--gold);background:rgba(240,192,64,.12);color:var(--gold)}
+.tab:hover{border-color:var(--gold);color:var(--gold)}
+
+.section{display:none;animation:fadeIn .4s}
+.section.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:18px}
+.card.gold{border-top:3px solid var(--gold)}
+.card.red{border-top:3px solid var(--red)}
+.card.green{border-top:3px solid var(--green)}
+.card.purple{border-top:3px solid var(--purple)}
+.card.blue{border-top:3px solid var(--blue)}
+.card h3{font-size:1.15em;font-weight:700;color:#fff;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.card .h3-num{font-family:'JetBrains Mono',monospace;color:var(--dim);font-size:.7em}
+.card p.note{font-size:.88em;color:var(--muted);margin-top:10px}
+
+.insight-box{background:rgba(240,192,64,.05);border-left:3px solid var(--gold);padding:14px 18px;border-radius:8px;margin:14px 0}
+.insight-box .label{font-size:.75em;color:var(--gold);font-family:'JetBrains Mono',monospace;letter-spacing:1px;margin-bottom:4px}
+.insight-box .text{font-size:.92em;color:#dfe7f0}
+.insight-box.red{background:rgba(224,64,80,.05);border-left-color:var(--red)}
+.insight-box.red .label{color:var(--red)}
+.insight-box.green{background:rgba(48,192,96,.05);border-left-color:var(--green)}
+.insight-box.green .label{color:var(--green)}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center}
+.stat .val{font-size:1.7em;font-weight:800;font-family:'JetBrains Mono',monospace}
+.stat .label{font-size:.78em;color:var(--muted);margin-top:4px}
+.stat .sub{font-size:.72em;margin-top:2px;color:var(--dim)}
+
+.chart-box{position:relative;width:100%;margin:10px 0}
+.chart-box canvas{width:100%!important}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:768px){.grid-2{grid-template-columns:1fr}}
+
+.swot{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:768px){.swot{grid-template-columns:1fr}}
+.swot-box{padding:18px;border-radius:12px;border:1px solid var(--border)}
+.swot-box.s{background:rgba(48,192,96,.04);border-left:4px solid var(--green)}
+.swot-box.w{background:rgba(224,64,80,.04);border-left:4px solid var(--red)}
+.swot-box.o{background:rgba(64,144,224,.04);border-left:4px solid var(--blue)}
+.swot-box.t{background:rgba(240,160,48,.04);border-left:4px solid var(--orange)}
+.swot-box h4{margin-bottom:10px;font-size:1em}
+.swot-box.s h4{color:var(--green)}
+.swot-box.w h4{color:var(--red)}
+.swot-box.o h4{color:var(--blue)}
+.swot-box.t h4{color:var(--orange)}
+.swot-box ul{list-style:none;padding:0}
+.swot-box li{font-size:.85em;color:#b0bcd0;line-height:1.9;padding:3px 0;display:flex;gap:6px}
+.swot-box li::before{content:'•';flex-shrink:0}
+
+.table-wrap{overflow-x:auto;border-radius:10px;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:.82em}
+th{background:var(--card2);color:var(--gold);font-weight:600;padding:11px 13px;text-align:left;white-space:nowrap;border-bottom:1px solid var(--border)}
+td{padding:10px 13px;border-top:1px solid #151e30;color:#b0bcd0;vertical-align:top}
+td.brand{font-weight:700;color:#fff;white-space:nowrap}
+tr:hover td{background:rgba(240,192,64,.02)}
+.red-text{color:var(--red);font-weight:600}
+.green-text{color:var(--green);font-weight:600}
+.gold-text{color:var(--gold);font-weight:600}
+.purple-text{color:var(--purple);font-weight:600}
+.dim-text{color:var(--dim);font-style:italic}
+
+.comp-card{background:linear-gradient(145deg,var(--card),var(--card2));border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:14px;position:relative;overflow:hidden}
+.comp-card::before{content:'';position:absolute;top:0;left:0;width:5px;height:100%}
+.comp-card.tier-s::before{background:linear-gradient(180deg,var(--red),#a00)}
+.comp-card.tier-a::before{background:linear-gradient(180deg,var(--purple),#603090)}
+.comp-card.tier-b::before{background:linear-gradient(180deg,var(--orange),#a06010)}
+.comp-card.tier-c::before{background:linear-gradient(180deg,var(--green),#206040)}
+.comp-card.self::before{background:linear-gradient(180deg,var(--gold),#a07020)}
+.comp-card .tier{position:absolute;top:14px;right:14px;font-family:'JetBrains Mono',monospace;font-size:.7em;padding:3px 10px;border-radius:10px;letter-spacing:1px;font-weight:700}
+.comp-card.tier-s .tier{background:rgba(224,64,80,.15);color:var(--red)}
+.comp-card.tier-a .tier{background:rgba(160,96,208,.15);color:var(--purple)}
+.comp-card.tier-b .tier{background:rgba(240,160,48,.15);color:var(--orange)}
+.comp-card.tier-c .tier{background:rgba(48,192,96,.15);color:var(--green)}
+.comp-card.self .tier{background:rgba(240,192,64,.15);color:var(--gold)}
+.comp-card .name{font-size:1.25em;font-weight:700;color:#fff;margin-bottom:2px}
+.comp-card .pos{font-size:.78em;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-bottom:14px}
+.comp-card .meta{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:12px;padding:10px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.comp-card .meta-item{font-size:.75em;color:var(--muted)}
+.comp-card .meta-item .v{font-size:1.2em;font-weight:700;color:#fff;font-family:'JetBrains Mono',monospace;display:block}
+.comp-card .pros-cons{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+@media(max-width:600px){.comp-card .pros-cons{grid-template-columns:1fr}}
+.comp-card .pros h5,.comp-card .cons h5{font-size:.78em;letter-spacing:.5px;margin-bottom:6px;font-family:'JetBrains Mono',monospace}
+.comp-card .pros h5{color:var(--green)}
+.comp-card .cons h5{color:var(--red)}
+.comp-card .pros ul,.comp-card .cons ul{list-style:none;padding:0}
+.comp-card .pros li,.comp-card .cons li{font-size:.8em;color:#b0bcd0;padding:2px 0;line-height:1.5}
+.comp-card .pros li::before{content:'+ ';color:var(--green);font-weight:700}
+.comp-card .cons li::before{content:'− ';color:var(--red);font-weight:700}
+.comp-card .hidden-insight{margin-top:14px;padding:12px;background:rgba(240,192,64,.05);border:1px dashed rgba(240,192,64,.3);border-radius:8px}
+.comp-card .hidden-insight .lbl{font-size:.7em;color:var(--gold);font-family:'JetBrains Mono',monospace;letter-spacing:1px}
+.comp-card .hidden-insight .txt{font-size:.85em;color:#dfe7f0;margin-top:4px}
+
+.gap-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:12px;border-left:4px solid var(--red)}
+.gap-card .num{display:inline-block;font-family:'JetBrains Mono',monospace;color:var(--red);font-weight:700;font-size:.85em;margin-right:8px}
+.gap-card .title{font-weight:700;color:#fff;font-size:1em;display:inline}
+.gap-card .body{font-size:.88em;color:var(--muted);margin-top:8px;line-height:1.7}
+.gap-card .opp{margin-top:10px;padding:10px;background:rgba(48,192,96,.05);border-radius:6px;font-size:.83em;color:#b0e0b0}
+.gap-card .opp::before{content:'💡 OPPORTUNITY: ';font-weight:700;color:var(--green);font-family:'JetBrains Mono',monospace;font-size:.85em;letter-spacing:.5px}
+
+.footer{text-align:center;padding:32px 16px;color:var(--dim);font-size:.75em;border-top:1px solid #151e30;margin-top:40px}
+</style>
 </head>
-<body class="py-12 px-4">
-    <div class="max-w-4xl mx-auto">
-        <div class="text-center mb-10">
-            <h1 class="text-3xl font-bold text-slate-900 tracking-tight">WanderSiam Booking Form</h1>
-            <p class="text-slate-500 mt-2">Please provide traveler details as per passport information.</p>
-        </div>
+<body>
+<div class="container">
 
-        <form id="bookingForm" class="space-y-8">
-            <div id="travelersContainer" class="space-y-6"></div>
+<div class="header">
+  <h1>WanderSiam Deep Competitor Research</h1>
+  <div class="sub">CEO Briefing — Hidden Insights ที่ผู้บริหารยังไม่เคยเห็น</div>
+  <div class="badge">DATA SOURCED FROM VIATOR + GYG + TRIPADVISOR + INTERNAL CSV (64,791 records)</div>
+</div>
 
-            <div class="flex flex-col sm:flex-row gap-4 items-center justify-between border-t border-slate-200 pt-8">
-                <button type="button" id="addTravelerBtn" class="flex items-center px-6 py-3 bg-white border border-slate-300 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50 transition shadow-sm">
-                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="12 4v16m8-8H4"></path></svg>
-                    Add Traveler
-                </button>
-                
-                <button type="submit" class="w-full sm:w-auto px-10 py-3 bg-slate-900 text-white rounded-lg text-sm font-semibold hover:bg-slate-800 transition shadow-lg">
-                    Submit Booking
-                </button>
-            </div>
-        </form>
+<div class="toc">
+  <button class="tab active" onclick="showTab('exec',this)">Executive Summary</button>
+  <button class="tab" onclick="showTab('comp',this)">7 คู่แข่งหลัก</button>
+  <button class="tab" onclick="showTab('hidden',this)">Hidden Insights</button>
+  <button class="tab" onclick="showTab('gaps',this)">Market Gaps</button>
+  <button class="tab" onclick="showTab('swot',this)">SWOT</button>
+  <button class="tab" onclick="showTab('action',this)">Action Plan</button>
+</div>
 
-        <div id="statusMessage" class="hidden mt-6 p-4 rounded-lg text-center font-medium"></div>
+<!-- ========== EXEC SUMMARY ========== -->
+<div id="exec" class="section active">
+
+<div class="stats">
+  <div class="stat"><div class="val" style="color:var(--red)">$77</div><div class="label">Hidden BKK Premium Tour</div><div class="sub">★ 5.0 / Best Seller</div></div>
+  <div class="stat"><div class="val" style="color:var(--purple)">8,026</div><div class="label">TripGuru Doi Suthep Sold</div><div class="sub">(เว็บตัวเอง only)</div></div>
+  <div class="stat"><div class="val" style="color:var(--orange)">4,185</div><div class="label">Expique Night Tour Reviews</div><div class="sub">Award Winner 4 ปีซ้อน</div></div>
+  <div class="stat"><div class="val" style="color:var(--gold)">฿1,791</div><div class="label">WS Avg Group Ticket</div><div class="sub">vs Tailormade ฿29,136</div></div>
+</div>
+
+<div class="card gold">
+  <h3><span class="h3-num">/01</span>The Big Picture — 5 ข้อสรุปสำหรับ CEO</h3>
+
+  <div class="insight-box red">
+    <div class="label">FINDING #1 — MARKET POSITIONING CRISIS</div>
+    <div class="text">WanderSiam ติดอยู่ใน <strong>"กลางตลาดที่ตายแล้ว"</strong> — Hidden Bangkok ครอง Premium ($45-77 พร้อม ecosystem), TripGuru ครอง Mid-Price Vehicle Tours ($29 รวมทุกอย่าง), Expique ครอง Award/Quality, Bangkok Vanguards ครอง Ultra-Premium Custom ฿8,000-50,000 — WanderSiam ขายราคา $28-37 แต่ value ต่ำกว่าทุกเจ้า</div>
+  </div>
+
+  <div class="insight-box red">
+    <div class="label">FINDING #2 — TAILORMADE คือเหมืองทองที่ถูกทิ้ง</div>
+    <div class="text">Tailormade 127 bookings สร้างรายได้ <strong>฿3.7M (3.7% ของรายได้รวม) แต่เป็นเพียง 0.2% ของจำนวน bookings</strong> — Bangkok Vanguards และ Take Me Tour ทำเงินจาก segment นี้เป็นหลัก WanderSiam มี asset แต่ไม่กล้า scale</div>
+  </div>
+
+  <div class="insight-box red">
+    <div class="label">FINDING #3 — 78% ของลูกค้าเป็น Solo/Couple</div>
+    <div class="text">26.3% solo, 52.0% couple = <strong>78.3% เป็นกลุ่ม 1-2 คน</strong> — แต่ WanderSiam ขายเป็น "Join Tour" ราคาถูก ทำให้ขาดทุนเพราะรถ ฿700 ต้องหาร 2 คน = ฿350/คน คู่แข่งอย่าง TripGuru ขาย Small Group 5-9 คนทำให้ unit economics ดีกว่า</div>
+  </div>
+
+  <div class="insight-box red">
+    <div class="label">FINDING #4 — WanderSiam ขาด Niche Identity</div>
+    <div class="text">Hidden Bangkok = Canal Specialist, TripGuru = Eco/Sustainable, Expique = Award-Winning Cultural, Bangkok Vanguards = Ultra-Custom, Take Me Tour = Uber of Tours — แล้ว WanderSiam คือ <strong>"อะไร?"</strong> — ลูกค้าไม่มีเหตุผลให้จดจำหรือเลือก</div>
+  </div>
+
+  <div class="insight-box green">
+    <div class="label">FINDING #5 — โอกาส 3 ตลาดที่ยังว่าง</div>
+    <div class="text"><strong>(1) Sunrise/Pre-Dawn Tours</strong> ที่ทุกคู่แข่งวิ่งเข้า แต่ไม่มีใครครอง <strong>(2) Multi-City Tailor-Made Package</strong> (BKK→CM→South) ราคา ฿50K-200K/trip <strong>(3) Long-Stay European Repeat Customer</strong> ที่ Surprising Thailand/Verrassend Thailand ขายอยู่ที่ ฿16-34K/booking</div>
+  </div>
+</div>
+
+<div class="card blue">
+  <h3><span class="h3-num">/02</span>Market Positioning Map — ใครอยู่ตรงไหน?</h3>
+  <div class="chart-box"><canvas id="posMap" height="380"></canvas></div>
+  <p class="note">แกน X = Innovation/Niche Identity, แกน Y = Average Ticket Price | <span style="color:var(--gold)">★ WanderSiam ติดอยู่ใน Dead Zone "ขายถูก แต่ไม่มี identity"</span></p>
+</div>
+
+<div class="card purple">
+  <h3><span class="h3-num">/03</span>Review Volume vs Quality — ใครชนะที่จุดไหน?</h3>
+  <div class="chart-box"><canvas id="reviewChart" height="320"></canvas></div>
+  <p class="note">WanderSiam ครอง Canal Volume แต่ถูก Hidden Bangkok แย่งคะแนนและ margin, TripGuru ครอง Doi Suthep, Expique ครอง Tuk-Tuk Night, Bangkok Vanguards ครอง Custom — ปัญหาของ WanderSiam ไม่ใช่การขาด awareness (มีรีวิว 6,400 แล้ว) แต่เป็น Quality Gap — คะแนน 4.7 vs 4.9 = ลูกค้าไม่ประทับใจ , Positioning Gap — มี volume แต่ไม่มีความเป็น "specialist" หรือ "best choice</p>
+</div>
+
+</div>
+
+<!-- ========== COMPETITORS ========== -->
+<div id="comp" class="section">
+
+<div class="card gold">
+  <h3><span class="h3-num">/01</span>คู่แข่ง 7 เจ้าหลัก — แยกตาม Tier และ Niche</h3>
+  <p class="note">วิเคราะห์ครบทุกเจ้าที่แย่งลูกค้ายุโรปจริงๆ บน Viator/GYG ไม่ใช่แค่ Hidden Bangkok/TripGuru</p>
+</div>
+
+<!-- TIER S — Hidden Bangkok -->
+<div class="comp-card tier-s">
+  <span class="tier">TIER S — DIRECT THREAT</span>
+  <div class="name">Hidden Bangkok</div>
+  <div class="pos">CANAL SPECIALIST • ECOSYSTEM EMPIRE</div>
+  <div class="meta">
+    <div class="meta-item"><span class="v">1,644</span>Viator Reviews</div>
+    <div class="meta-item"><span class="v">4,612</span>Peek Total Reviews</div>
+    <div class="meta-item"><span class="v">★4.9</span>GYG Rating</div>
+    <div class="meta-item"><span class="v">$77</span>Premium 3-in-1</div>
+    <div class="meta-item"><span class="v">25K</span>IG Followers</div>
+  </div>
+  <div class="pros-cons">
+    <div class="pros">
+      <h5>STRENGTHS</h5>
+      <ul>
+        <li>Owned ecosystem: Baan Ploen Dee + Hidden Bangkok Bistro (3 ชั้น) — ขายอาหาร/เครื่องดื่ม upsell ก่อน-ระหว่าง-หลังทัวร์</li>
+        <li>เส้นทาง A→B จบที่ท่าเตียน (หน้าวัดโพธิ์) — ลูกค้าเที่ยวต่อได้</li>
+        <li>มี Product 6+ แบบ: Canal, Sunset, EV Boat, TukTuk+Food, Bike+Food, Private $124</li>
+        <li>ไกด์ที่ถูกชม: YoYo, Fluke, Pear, Jazzy, Ken — มีทีมแข็ง</li>
+        <li>คำแนะนำการเดินทางละเอียด ("ห้ามนั่งตุ๊กตุ๊ก, ใช้ Grab/MRT")</li>
+      </ul>
     </div>
+    <div class="cons">
+      <h5>WEAKNESSES</h5>
+      <ul>
+        <li>จุดนัดพบ Elefin Coffee (ป้ายรถเมล์) บางทัวร์ — ยังไม่ premium 100%</li>
+        <li>เน้น Canal เป็นหลัก ไม่มี Multi-Day หรือ Out-of-City</li>
+        <li>ไม่มี B2B Channel สำหรับ European agencies</li>
+        <li>EV Boat capacity จำกัด — scale ยาก</li>
+      </ul>
+    </div>
+  </div>
+  <div class="hidden-insight">
+    <div class="lbl">★ HIDDEN INSIGHT</div>
+    <div class="txt">Hidden Bangkok ใช้ <strong>Lead Loss Pricing Strategy</strong> — Canal $35 (ราคาต่ำ) เพื่อดันอันดับบน Viator แล้ว upsell ผ่าน 3-in-1 Tour $77 + รายได้จาก F&B (Bistro) ที่ไม่มีใน OTA data — รายได้จริงต่อลูกค้าน่าจะ <strong>2-3 เท่าของราคาในรายการ</strong></div>
+  </div>
+</div>
 
-    <template id="travelerTemplate">
-        <div class="traveler-card bg-white border border-slate-200 rounded-xl p-6 shadow-sm relative">
-            <div class="flex justify-between items-center mb-6">
-                <h3 class="text-lg font-bold text-slate-800 traveler-title">Traveler #1</h3>
-                <button type="button" class="remove-btn text-slate-400 hover:text-red-500 transition hidden">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-                </button>
-            </div>
+<!-- TIER S — Expique -->
+<div class="comp-card tier-s">
+  <span class="tier">TIER S — DIRECT THREAT</span>
+  <div class="name">Expique</div>
+  <div class="pos">AWARD-WINNING CULTURAL/NIGHT TOURS</div>
+  <div class="meta">
+    <div class="meta-item"><span class="v">4,185</span>Viator Reviews (Night Tour เดียว)</div>
+    <div class="meta-item"><span class="v">4x</span>TripAdvisor #1 Thailand (2018, 2020, 2023, 2024)</div>
+    <div class="meta-item"><span class="v">$95-120</span>Night Tour Price</div>
+    <div class="meta-item"><span class="v">10+</span>Tour Categories</div>
+  </div>
+  <div class="pros-cons">
+    <div class="pros">
+      <h5>STRENGTHS</h5>
+      <ul>
+        <li>TripAdvisor #1 Thailand 4 ปี — Brand authority ระดับโลก</li>
+        <li>นวัตกรรมตุ๊กตุ๊กเอง: หลังคาใส, ตกแต่งตามเทศกาล, ไฟตกแต่ง, ยูนิฟอร์มคนขับ</li>
+        <li>Photography Tours + Cooking Classes + Walking Tours — มี Product ครบ</li>
+        <li>Meeting point ที่ BTS Krung Thonburi Exit 1 — ชัดเจน หา่ายมาก</li>
+        <li>ทานอาหารที่ <strong>Michelin-rated street food restaurant</strong></li>
+      </ul>
+    </div>
+    <div class="cons">
+      <h5>WEAKNESSES</h5>
+      <ul>
+        <li>ราคาสูง ($95-120) — ลูกค้ากลุ่ม budget เข้าไม่ถึง</li>
+        <li>Capacity จำกัด เพราะกลุ่มเล็ก (สูงสุด 8-10 คน)</li>
+        <li>เน้น Bangkok เท่านั้น ไม่มี Multi-City</li>
+      </ul>
+    </div>
+  </div>
+  <div class="hidden-insight">
+    <div class="lbl">★ HIDDEN INSIGHT — ที่ CEO ไม่รู้</div>
+    <div class="txt">Expique <strong>เป็นเจ้าแรกที่บุก Night Tuk-Tuk Tour</strong> และทุกคู่แข่ง (รวม WanderSiam Tuk-Tuk Night) <strong>copy concept ของพวกเขามาทั้งหมด</strong> — บทความ tuktuks.com บอกตรงๆ ว่า "หลายเจ้าลอกชื่อทัวร์ Expique จนต้องเตือนนักท่องเที่ยวให้จองตรง" หมายความว่าลูกค้ารู้ว่าใครเป็นต้นฉบับ และจะกลับไปจอง Expique ในที่สุด</div>
+  </div>
+</div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Gender</label>
-                    <select name="gender" required class="w-full border border-slate-300 rounded-md p-2.5 text-sm focus:ring-2 focus:ring-slate-900 outline-none">
-                        <option value="">Select</option>
-                        <option value="Male">Male</option>
-                        <option value="Female">Female</option>
-                        <option value="Other">Other</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">First Name</label>
-                    <input type="text" name="firstName" required placeholder="As per passport" class="w-full border border-slate-300 rounded-md p-2.5 text-sm focus:ring-2 focus:ring-slate-900 outline-none">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Last Name</label>
-                    <input type="text" name="lastName" required placeholder="As per passport" class="w-full border border-slate-300 rounded-md p-2.5 text-sm focus:ring-2 focus:ring-slate-900 outline-none">
-                </div>
-            </div>
+<!-- TIER A — TripGuru -->
+<div class="comp-card tier-a">
+  <span class="tier">TIER A — VEHICLE TOUR LEADER</span>
+  <div class="name">TripGuru</div>
+  <div class="pos">ECO-CONSCIOUS • 16 GLOBAL CITIES</div>
+  <div class="meta">
+    <div class="meta-item"><span class="v">8,026</span>Doi Suthep Sold</div>
+    <div class="meta-item"><span class="v">2,167</span>Reviews ★4.8</div>
+    <div class="meta-item"><span class="v">$29</span>Doi Suthep Sunrise</div>
+    <div class="meta-item"><span class="v">16</span>Cities Worldwide</div>
+    <div class="meta-item"><span class="v">100K+</span>Customers Served</div>
+  </div>
+  <div class="pros-cons">
+    <div class="pros">
+      <h5>STRENGTHS</h5>
+      <ul>
+        <li>$29 รวมค่าเข้าวัด + AC van + ประกัน + กลุ่ม 12 คน — Value ดีที่สุด</li>
+        <li>มีหลายรอบ: Sunrise + Day + Night Tour — ครอง time slot ทุกช่วง</li>
+        <li>Eco-conscious branding ดึง European Gen-Z + Millennial</li>
+        <li>Global presence ใน 16 เมือง — Brand trust สูง</li>
+        <li>Guide 7 ภาษา (EN, ES, FR, DE, JP, KR, CN)</li>
+      </ul>
+    </div>
+    <div class="cons">
+      <h5>WEAKNESSES</h5>
+      <ul>
+        <li>ไม่มี Canal Tour ใน Bangkok — เน้นเฉพาะ vehicle-based</li>
+        <li>เป็น Booking Platform อย่างเดียว ไม่มีไกด์ประจำ</li>
+        <li>Quality ขึ้นกับ supplier ในแต่ละเมือง</li>
+        <li>ราคาต่ำ = margin บางสำหรับ supplier</li>
+      </ul>
+    </div>
+  </div>
+  <div class="hidden-insight">
+    <div class="lbl">★ HIDDEN INSIGHT</div>
+    <div class="txt">TripGuru <strong>ไม่ได้เป็นเจ้าของทัวร์เอง</strong> — เป็น Marketplace ที่ใช้ supplier ท้องถิ่นในแต่ละเมือง แต่สร้าง brand standardization ที่แข็งแกร่ง — WanderSiam <strong>สามารถสมัครเป็น supplier ของ TripGuru ได้</strong> เป็นช่องทางใหม่ที่ไม่ใช่ Viator/GYG</div>
+  </div>
+</div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Date of Birth</label>
-                    <input type="date" name="dob" required class="w-full border border-slate-300 rounded-md p-2.5 text-sm focus:ring-2 focus:ring-slate-900 outline-none">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Nationality</label>
-                    <input type="text" name="nationality" required class="w-full border border-slate-300 rounded-md p-2.5 text-sm focus:ring-2 focus:ring-slate-900 outline-none">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Passport Number</label>
-                    <input type="text" name="passportNumber" required class="w-full border border-slate-300 rounded-md p-2.5 text-sm focus:ring-2 focus:ring-slate-900 outline-none">
-                </div>
-            </div>
+<!-- TIER A — Bangkok Vanguards -->
+<div class="comp-card tier-a">
+  <span class="tier">TIER A — ULTRA-PREMIUM CUSTOM</span>
+  <div class="name">Bangkok Vanguards</div>
+  <div class="pos">PRIVATE OFF-THE-BEATEN-PATH • GERMAN-BACKED</div>
+  <div class="meta">
+    <div class="meta-item"><span class="v">5.0</span>All-Five-Star Rating</div>
+    <div class="meta-item"><span class="v">฿8K-50K</span>Tour Price</div>
+    <div class="meta-item"><span class="v">2-3</span>Core Guides Only</div>
+    <div class="meta-item"><span class="v">Multi-lang</span>EN/DE</div>
+  </div>
+  <div class="pros-cons">
+    <div class="pros">
+      <h5>STRENGTHS</h5>
+      <ul>
+        <li>Mark Wiens (Food Blogger ดัง 8M+ followers) ร่วมออกแบบ Food Tour</li>
+        <li>เกือบทุกรีวิวเป็น 5 ดาว — perfect score</li>
+        <li>ขายตรงเว็บตัวเอง — ไม่จ่ายค่าคอม OTA</li>
+        <li>เจาะกลุ่ม "Travelers ที่เคยมาไทยหลายครั้งแล้ว" — return customer</li>
+        <li>Tour ออกแบบเป็น "ไม่บอกว่าจะไปไหน" — surprise element</li>
+      </ul>
+    </div>
+    <div class="cons">
+      <h5>WEAKNESSES</h5>
+      <ul>
+        <li>Scale ยากมาก — มีไกด์หลักแค่ 2-3 คน</li>
+        <li>ราคาแพง — ตลาดเล็ก</li>
+        <li>ไม่มี B2B</li>
+        <li>Tour ใช้เวลา 8-10 ชม. — เหนื่อย</li>
+      </ul>
+    </div>
+  </div>
+  <div class="hidden-insight">
+    <div class="lbl">★ HIDDEN INSIGHT</div>
+    <div class="txt">Bangkok Vanguards <strong>"don't call it a tour"</strong> — พวกเขาวางตำแหน่งเป็น <strong>"local friend showing you around"</strong> ไม่ใช่ tour operator นี่คือ positioning ที่ทำให้ขึ้นราคาได้สูง 10 เท่าจากตลาด — WanderSiam มี <strong>Tailormade ฿29,136/booking</strong> แล้ว แต่ขายเป็น "private tour" ทั่วไป ไม่ใช่ "exclusive experience"</div>
+  </div>
+</div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Passport Expiry Date</label>
-                    <input type="date" name="passportExpiry" required class="expiry-input w-full border border-slate-300 rounded-md p-2.5 text-sm focus:ring-2 focus:ring-slate-900 outline-none">
-                    <p class="expiry-warning hidden text-red-500 text-xs mt-1 font-medium italic">Warning: Passport must be valid for at least 6 months.</p>
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Food Allergies</label>
-                    <input type="text" name="allergies" placeholder="None" class="w-full border border-slate-300 rounded-md p-2.5 text-sm focus:ring-2 focus:ring-slate-900 outline-none">
-                </div>
-            </div>
-        </div>
-    </template>
+<!-- TIER B — Take Me Tour -->
+<div class="comp-card tier-b">
+  <span class="tier">TIER B — MARKETPLACE THREAT</span>
+  <div class="name">Take Me Tour</div>
+  <div class="pos">"UBER OF EXPERIENCES" • LOCAL EXPERT MATCHING</div>
+  <div class="meta">
+    <div class="meta-item"><span class="v">Hundreds</span>Local Experts</div>
+    <div class="meta-item"><span class="v">฿2,500-4,500</span>Avg Price</div>
+    <div class="meta-item"><span class="v">100% Private</span>Tour Type</div>
+  </div>
+  <div class="pros-cons">
+    <div class="pros">
+      <h5>STRENGTHS</h5>
+      <ul>
+        <li>Marketplace model — scale ได้ไม่จำกัด</li>
+        <li>ปรับทัวร์ได้ตามความต้องการลูกค้า</li>
+        <li>Local expert จริงๆ — ไม่ใช่ professional guide</li>
+        <li>มีในหลายเมืองของไทย</li>
+      </ul>
+    </div>
+    <div class="cons">
+      <h5>WEAKNESSES</h5>
+      <ul>
+        <li>Quality ไม่สม่ำเสมอ ขึ้นกับ host</li>
+        <li>ไม่มี standardization ของ experience</li>
+        <li>Booking volume ต่ำกว่า Viator/GYG</li>
+        <li>Brand ยังไม่แข็งเท่า OTA หลัก</li>
+      </ul>
+    </div>
+  </div>
+</div>
 
-    <script>
-        const WEBHOOK_URL = 'https://n8n-lab.greenwing.online/'; 
-        const container = document.getElementById('travelersContainer');
-        const template = document.getElementById('travelerTemplate');
-        const addBtn = document.getElementById('addTravelerBtn');
-        const form = document.getElementById('bookingForm');
-        const statusMsg = document.getElementById('statusMessage');
+<!-- TIER B — Bangkok Food Tours -->
+<div class="comp-card tier-b">
+  <span class="tier">TIER B — FOOD NICHE</span>
+  <div class="name">Bangkok Food Tours</div>
+  <div class="pos">FOOD SPECIALIST • LIKELY TO SELL OUT</div>
+  <div class="meta">
+    <div class="meta-item"><span class="v">"Likely to sell out"</span>Viator Status</div>
+    <div class="meta-item"><span class="v">$50-90</span>Tour Price</div>
+    <div class="meta-item"><span class="v">Daily</span>Departures</div>
+  </div>
+  <div class="pros-cons">
+    <div class="pros">
+      <h5>STRENGTHS</h5>
+      <ul>
+        <li>Pioneer ใน Bangkok Food Tour category</li>
+        <li>มีแฟนคลับเหนียวแน่น</li>
+        <li>เป็นตัวเลือกแรกที่ลูกค้าค้นหา "Bangkok Food Tour"</li>
+        <li>ขายตรงเว็บ + OTA — multi-channel</li>
+      </ul>
+    </div>
+    <div class="cons">
+      <h5>WEAKNESSES</h5>
+      <ul>
+        <li>เน้น Food อย่างเดียว — ไม่มี diversification</li>
+        <li>ราคาสูงกว่าตลาด</li>
+        <li>มีคู่แข่งใหม่เพิ่มมาเรื่อยๆ</li>
+      </ul>
+    </div>
+  </div>
+</div>
 
-        let travelerCount = 0;
+<!-- TIER C — WanderSiam Self -->
+<div class="comp-card self">
+  <span class="tier">★ ตัวเรา</span>
+  <div class="name">WanderSiam</div>
+  <div class="pos">MID-PRICE GENERALIST • NO CLEAR IDENTITY</div>
+  <div class="meta">
+    <div class="meta-item"><span class="v">6,521</span>Viator Reviews (รวม)</div>
+    <div class="meta-item"><span class="v">53,857</span>Confirmed Bookings</div>
+    <div class="meta-item"><span class="v">฿99.9M</span>Total Revenue</div>
+    <div class="meta-item"><span class="v">256</span>Active Guides</div>
+    <div class="meta-item"><span class="v">3.7%</span>Tailormade Revenue</div>
+  </div>
+  <div class="pros-cons">
+    <div class="pros">
+      <h5>STRENGTHS</h5>
+      <ul>
+        <li>Volume ดีกว่าคู่แข่งใน Canal (Viator)</li>
+        <li>Multi-city: Bangkok + Chiang Mai + Krabi</li>
+        <li>ไกด์ดีหลายคน: PAEW, NICKY, JOE, PAUL</li>
+        <li>มี B2B partner: Verrassend/TravelExperience.be</li>
+        <li>Tailormade ฿29,136/booking — proof of concept</li>
+      </ul>
+    </div>
+    <div class="cons">
+      <h5>WEAKNESSES</h5>
+      <ul>
+        <li><strong>ไม่มี Identity ชัดเจน</strong> — ลูกค้าจดจำไม่ได้</li>
+        <li>ไม่มี Premium variant ของทัวร์ใดๆ</li>
+        <li>ไม่มี Food Tour, Sunrise, Night Tour Doi Suthep</li>
+        <li>จุดนัดพบป้ายรถเมล์ — ทำลายแบรนด์</li>
+        <li>ไกด์ประจำเพียง 5 คน จาก 256 คน</li>
+        <li>53 ไกด์ทำงานแต่ไม่อยู่ในระบบ Master</li>
+        <li>ไม่มี Owned Ecosystem (ร้าน/คาเฟ่/Bistro)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="hidden-insight">
+    <div class="lbl">★ HIDDEN INSIGHT — สิ่งที่ CEO ต้องเห็น</div>
+    <div class="txt">WanderSiam มี <strong>asset ลับ 2 อย่าง</strong> ที่ไม่เคยใช้: <strong>(1) Verrassend Thailand B2B Channel</strong> ที่ทำเงิน ฿16-34K/booking — ลูกค้ายุโรปกระเป๋าหนัก แต่ไม่มี marketing เน้นช่องนี้ <strong>(2) ลูกค้า Repeat ที่กลับมาผ่าน B2B</strong> เช่น Erik ที่ลูกค้า Surprising Thailand นิยมมาก — แต่ไม่มีระบบ CRM/Loyalty</div>
+  </div>
+</div>
 
-        function addTraveler() {
-            if (travelerCount >= 10) return;
-            
-            travelerCount++;
-            const clone = template.content.cloneNode(true);
-            const card = clone.querySelector('.traveler-card');
-            
-            card.querySelector('.traveler-title').textContent = `Traveler #${travelerCount}`;
-            
-            // Remove button logic
-            const removeBtn = card.querySelector('.remove-btn');
-            if (travelerCount > 1) {
-                removeBtn.classList.remove('hidden');
-                removeBtn.addEventListener('click', (e) => {
-                    e.currentTarget.closest('.traveler-card').remove();
-                    travelerCount--;
-                    reindexTravelers();
-                });
-            }
+</div>
 
-            // Expiry Validation
-            const expiryInput = card.querySelector('.expiry-input');
-            const warning = card.querySelector('.expiry-warning');
-            expiryInput.addEventListener('change', () => validateExpiry(expiryInput, warning));
+<!-- ========== HIDDEN INSIGHTS ========== -->
+<div id="hidden" class="section">
 
-            container.appendChild(clone);
-        }
+<div class="card red">
+  <h3><span class="h3-num">/01</span>5 Hidden Insights ที่ CEO ไม่เคยเห็น</h3>
+  <p class="note">วิเคราะห์ลึกจาก review patterns + pricing structure + booking behavior ของคู่แข่งทั้งหมด</p>
+</div>
 
-        function reindexTravelers() {
-            const cards = container.querySelectorAll('.traveler-card');
-            cards.forEach((card, index) => {
-                card.querySelector('.traveler-title').textContent = `Traveler #${index + 1}`;
-            });
-        }
+<div class="card">
+  <h3>💎 Hidden Insight #1 — Hidden Bangkok ใช้ "Lead Loss Pricing"</h3>
+  <div class="insight-box">
+    <div class="label">EVIDENCE FROM DATA</div>
+    <div class="text">
+      Hidden Bangkok ขาย Canal Tour <strong>$35 บน Viator</strong> (ราคาต่ำมากเมื่อเทียบกับ value ที่ให้) แต่ขาย 3-in-1 Tour <strong>$77 (★5.0)</strong> โดยตรงผ่านเว็บตัวเอง
+      <br><br>
+      <strong>Strategy ที่ซ่อนอยู่:</strong> ใช้ Canal Tour ($35) เป็น "เหยื่อล่อ" บน Viator algorithm — เมื่อลูกค้ามาถึง Baan Ploen Dee จะถูก upsell ผ่าน F&B + 3-in-1 Tour + Hidden Bangkok Bistro
+      <br><br>
+      <strong>รายได้จริงต่อลูกค้า:</strong> น่าจะ 2-3 เท่าของราคาในรายการ Viator (ตามคำนวณจาก F&B revenue ที่ไม่มีใน OTA data)
+    </div>
+  </div>
+  <div class="chart-box"><canvas id="hidden1" height="220"></canvas></div>
+  <div class="insight-box green">
+    <div class="label">IMPLICATION FOR WANDERSIAM</div>
+    <div class="text">เลิกแข่งราคาบน OTA — สร้าง Premium Variant ($60-90) ของทัวร์ที่มีอยู่ + เริ่มขายตรงผ่านเว็บ + สร้าง Owned Touchpoint (ร้านอาหาร/คาเฟ่/Lounge)</div>
+  </div>
+</div>
 
-        function validateExpiry(input, warningElement) {
-            const expiryDate = new Date(input.value);
-            const today = new Date();
-            const sixMonthsLater = new Date(today.setMonth(today.getMonth() + 6));
+<div class="card">
+  <h3>💎 Hidden Insight #2 — Expique เป็นผู้คิด Tuk-Tuk Night Concept</h3>
+  <div class="insight-box">
+    <div class="label">EVIDENCE</div>
+    <div class="text">
+      บทความ tuktuks.com (industry source) ระบุชัดว่า <strong>"Expique alongside Bangkok Food Tours were the first companies running evening tuk tuk tours in Bangkok and built this whole category where many others would copy their tours"</strong>
+      <br><br>
+      Expique ได้รับ <strong>TripAdvisor #1 Experience in Thailand 4 ปี (2018, 2020, 2023, 2024)</strong>
+      <br><br>
+      <strong>นวัตกรรมที่คู่แข่ง copy ไม่ได้:</strong> ตุ๊กตุ๊กหลังคาใส, ตกแต่งตามเทศกาล, ไฟตกแต่ง, ยูนิฟอร์มคนขับ, ทานอาหารที่ Michelin-rated restaurant
+    </div>
+  </div>
+  <div class="insight-box red">
+    <div class="label">IMPLICATION FOR WANDERSIAM</div>
+    <div class="text">WanderSiam Tuk-Tuk Night ราคา $52 (฿1,805) — ขายเป็น generic copy ของ Expique — ลูกค้าที่รู้จัก Expique จะไม่เลือก WanderSiam <strong>ทางออกคือไม่แข่งกับ Expique ในรูปแบบเดียวกัน</strong> แต่สร้าง angle ใหม่ เช่น "Hidden Chinatown Late-Night Foodie" หรือ "Night Boat + Tuk-Tuk Combo"</div>
+  </div>
+</div>
 
-            if (expiryDate < sixMonthsLater) {
-                input.classList.add('warning-border');
-                warningElement.classList.remove('hidden');
-            } else {
-                input.classList.remove('warning-border');
-                warningElement.classList.add('hidden');
-            }
-        }
+<div class="card">
+  <h3>💎 Hidden Insight #3 — TripGuru เป็น Marketplace ไม่ใช่ Operator</h3>
+  <div class="insight-box">
+    <div class="label">EVIDENCE</div>
+    <div class="text">
+      TripGuru มี <strong>16 เมืองทั่วโลก</strong> (ไทย, อินโด, เวียดนาม, ตุรกี, เม็กซิโก, ญี่ปุ่น) — ไม่ใช่บริษัทเดียวที่ scale ขนาดนี้ได้ด้วยตัวเอง — ต้องเป็น Marketplace model
+      <br><br>
+      <strong>ทัวร์ Doi Suthep Sunrise:</strong> สังเกตว่ามีหลายไกด์ในรีวิว (Tu, James, Non, Tom, Som, Phon, Nom) — บ่งชี้ว่าไม่ใช่ทีมไกด์ของ TripGuru เอง
+      <br><br>
+      <strong>Model ของพวกเขา:</strong> Brand + Booking Platform + Quality Standardization → Local Supplier เป็นคนทำงานจริง
+    </div>
+  </div>
+  <div class="insight-box green">
+    <div class="label">IMPLICATION FOR WANDERSIAM</div>
+    <div class="text"><strong>สมัครเป็น Supplier ของ TripGuru</strong> — เป็นช่องทางใหม่ที่ commission อาจจะถูกกว่า Viator (20-25%) และเข้าถึงลูกค้าใหม่ที่ search ใน 16 เมือง — WanderSiam สามารถเป็น supplier ของทั้ง Bangkok + Chiang Mai + Krabi</div>
+  </div>
+</div>
 
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            
-            const travelers = [];
-            const cards = container.querySelectorAll('.traveler-card');
-            
-            cards.forEach(card => {
-                const formData = new FormData();
-                const inputs = card.querySelectorAll('input, select');
-                const travelerObj = {};
-                inputs.forEach(input => {
-                    travelerObj[input.name] = input.value;
-                });
-                travelers.push(travelerObj);
-            });
+<div class="card">
+  <h3>💎 Hidden Insight #4 — Bangkok Vanguards ทำเงิน 10x ด้วยการเลี่ยง "Tour" branding</h3>
+  <div class="insight-box">
+    <div class="label">EVIDENCE</div>
+    <div class="text">
+      รีวิวลูกค้า: <strong>"First of all, this is not your regular 'tour'. This is basically not a tour."</strong>
+      <br><br>
+      Mark Wiens (Food Blogger 8M+ followers) ร่วมออกแบบ Food Tour ของพวกเขา = celebrity endorsement
+      <br><br>
+      ราคา <strong>฿8,000-50,000 ต่อ booking</strong> สำหรับทัวร์ 8-10 ชั่วโมง — ราคาแพงกว่าค่าเฉลี่ย Bangkok 10 เท่า
+      <br><br>
+      <strong>Tagline:</strong> "Experience Thailand on a deeper level" — ไม่ใช่ "Bangkok City Tour"
+    </div>
+  </div>
+  <div class="insight-box green">
+    <div class="label">IMPLICATION FOR WANDERSIAM</div>
+    <div class="text">WanderSiam มี <strong>Tailormade ฿29,136/booking</strong> อยู่แล้ว — แต่ขายเป็น "Private Tour" ทั่วไป — ต้อง <strong>rebrand</strong> เป็น "WanderSiam Curated Journey" หรือ "Insider Thailand Experience" และ tag กับชื่อไกด์ดัง (PAEW, NICKY, JOE) เป็น "Signature Experience with PAEW"</div>
+  </div>
+</div>
 
-            try {
-                const response = await fetch(WEBHOOK_URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        submissionDate: new Date().toISOString(),
-                        travelerCount: travelers.length,
-                        travelers: travelers
-                    })
-                });
+<div class="card">
+  <h3>💎 Hidden Insight #5 — Klook + Direct Booking คือ Channel ใหม่</h3>
+  <div class="insight-box">
+    <div class="label">EVIDENCE</div>
+    <div class="text">
+      Klook (จากการ search) แสดงว่ามี Ayutthaya tour bestseller ที่ <strong>90,000+ bookings</strong> สำหรับทัวร์เดียว — ตัวเลขนี้ใหญ่กว่า Viator มาก
+      <br><br>
+      Hidden Bangkok ขายตรงผ่าน website + Instagram (25K followers) — ลด dependency บน Viator
+      <br><br>
+      WanderSiam ขายผ่าน WANDERSIAM direct channel <strong>เพียง 2.5% ของ booking ทั้งหมด</strong>
+    </div>
+  </div>
+  <div class="insight-box green">
+    <div class="label">IMPLICATION FOR WANDERSIAM</div>
+    <div class="text">
+      <strong>เปิด 2 ช่องทางใหม่:</strong>
+      <br>(1) <strong>Klook</strong> — มี traffic จากเอเชีย/ยุโรปที่ Viator/GYG ไม่มี
+      <br>(2) <strong>Direct Booking</strong> — เน้น SEO บนเว็บ + Instagram content marketing
+      <br>เป้าหมาย: ลด OTA dependency จาก 88% → 70% ใน 12 เดือน
+    </div>
+  </div>
+</div>
 
-                if (response.ok) {
-                    showStatus('Success! Your booking data has been sent.', 'bg-green-100 text-green-800');
-                    form.reset();
-                } else {
-                    throw new Error();
-                }
-            } catch (err) {
-                showStatus('Error: Could not send data. Please try again later.', 'bg-red-100 text-red-800');
-            }
-        });
+</div>
 
-        function showStatus(msg, classes) {
-            statusMsg.textContent = msg;
-            statusMsg.className = `mt-6 p-4 rounded-lg text-center font-medium ${classes}`;
-            statusMsg.classList.remove('hidden');
-            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
-        }
+<!-- ========== MARKET GAPS ========== -->
+<div id="gaps" class="section">
 
-        // Initialize first traveler
-        addBtn.addEventListener('click', addTraveler);
-        addTraveler();
-    </script>
+<div class="card gold">
+  <h3><span class="h3-num">/01</span>Market Gaps — ช่องว่างตลาดที่ยังว่าง</h3>
+  <p class="note">วิเคราะห์จาก positioning ของคู่แข่งทั้ง 7 เจ้า — มีหลายตลาดที่ <strong>ยังไม่มีใครครอง</strong> ซึ่ง WanderSiam สามารถเข้าได้ก่อน</p>
+</div>
+
+<div class="gap-card">
+  <span class="num">GAP #1</span><span class="title">Multi-City Curated Journey (3-7 วัน)</span>
+  <div class="body">
+    คู่แข่งทั้งหมดเน้น Day Tour เฉพาะเมือง — Hidden Bangkok เน้น BKK, TripGuru ทำเฉพาะ Day Tour, Expique BKK เท่านั้น, Bangkok Vanguards ทำเฉพาะ BKK Single Day — <strong>ไม่มีใครครองตลาด "Multi-City 3-7 day Curated Trip"</strong> ที่เชื่อม Bangkok + Chiang Mai + South
+    <br><br>
+    Bookmundi และ travel agencies ขาย 10-day Thailand Tour ที่ <strong>$1,500-3,000</strong> — แต่นี่เป็น packaged tour ไม่ใช่ curated experience
+  </div>
+  <div class="opp">WanderSiam มี presence ทุก 3 เมืองอยู่แล้ว + มี B2B partner ในยุโรป — สร้าง "WanderSiam Thailand Journey 5-Day" ราคา ฿35K-80K/คน เน้น European market</div>
+</div>
+
+<div class="gap-card">
+  <span class="num">GAP #2</span><span class="title">Sunset/Twilight Specialist</span>
+  <div class="body">
+    Hidden Bangkok มี sunset slot แต่ไม่ใช่จุดเด่นหลัก — Expique เน้น night — TripGuru มี sunrise — <strong>ไม่มีใครครอง "Twilight/Golden Hour Specialist"</strong>
+    <br><br>
+    ตลาด photography tourism กำลังโตเร็ว — European Gen-Z + Millennial ต้องการ "Instagram-worthy moment"
+  </div>
+  <div class="opp">สร้าง "Golden Hour Bangkok" series: Canal Sunset + Wat Arun Sunset + Sky Bar Sunset + Photography Workshop — ราคา premium $50-80</div>
+</div>
+
+<div class="gap-card">
+  <span class="num">GAP #3</span><span class="title">Wellness + Cultural Tour</span>
+  <div class="body">
+    TripGuru มี Eco/Sustainability — แต่ไม่มีใครครอง <strong>"Thai Wellness + Cultural Experience"</strong>
+    <br><br>
+    ตลาด wellness tourism ในไทยโตปีละ 15-20% — Spa, Thai massage, Meditation, Muay Thai, Yoga ที่ Wat Pho — แต่ไม่มีใครรวมเป็น tour 1 วันที่ professional
+  </div>
+  <div class="opp">สร้าง "Bangkok Wellness Discovery": Wat Pho Massage School + Meditation at Temple + Healthy Lunch + Muay Thai Watching — ราคา $80-120</div>
+</div>
+
+<div class="gap-card">
+  <span class="num">GAP #4</span><span class="title">Repeat Customer + Long Stay Program</span>
+  <div class="body">
+    Bangkok Vanguards เจาะกลุ่ม "Travelers ที่เคยมาไทยหลายครั้ง" — แต่ไม่มี loyalty program ของจริง — ไม่มีใครมี Membership/Subscription model
+    <br><br>
+    Workation Visa Thailand กำลังโต — มี long-stay European 30-90 วัน ที่ต้องการ "local experiences" ทุกสัปดาห์
+  </div>
+  <div class="opp">สร้าง "WanderSiam Insider Pass" — Membership 30/60/90 วัน ที่ลูกค้าจองทัวร์ใดก็ได้ในราคาพิเศษ + 1 free Tailormade — ดึง long-stay customer</div>
+</div>
+
+<div class="gap-card">
+  <span class="num">GAP #5</span><span class="title">B2B Channel ผ่าน European Tour Agencies</span>
+  <div class="body">
+    WanderSiam มี Verrassend Thailand + TravelExperience.be อยู่แล้ว — แต่ <strong>มีแค่ 2 partner</strong>
+    <br><br>
+    ยุโรปมี 1000+ specialty tour agencies (เนเธอร์แลนด์, เยอรมนี, สวิส, เบลเยี่ยม) ที่ขาย Thailand trips — WanderSiam ไม่ proactive ในการ recruit
+  </div>
+  <div class="opp">สร้าง dedicated B2B sales team — target 50+ European agencies ใน 12 เดือน — ใช้ Erik (ที่ลูกค้าชม) เป็น face ของ B2B</div>
+</div>
+
+<div class="card purple">
+  <h3><span class="h3-num">/02</span>Niche Identity Map — WanderSiam ควร positioning ยังไง?</h3>
+  <div class="chart-box"><canvas id="nichMap" height="320"></canvas></div>
+  <p class="note">วิเคราะห์ Niche ที่ยังว่าง — <span class="gold-text">★ WanderSiam ควรเลือก 1-2 niche แล้วครอง</span> ไม่ใช่ขายทุกอย่าง</p>
+</div>
+
+</div>
+
+<!-- ========== SWOT ========== -->
+<div id="swot" class="section">
+
+<div class="card gold">
+  <h3><span class="h3-num">/01</span>SWOT Analysis — WanderSiam vs ตลาด</h3>
+</div>
+
+<div class="swot">
+  <div class="swot-box s">
+    <h4>S — STRENGTHS</h4>
+    <ul>
+      <li><strong>Multi-City Operation:</strong> Bangkok + Chiang Mai + Krabi — คู่แข่งส่วนใหญ่เน้น BKK</li>
+      <li><strong>Volume Scale:</strong> 53,857 confirmed bookings + 6,521 Viator reviews — มากกว่า Hidden Bangkok ในด้าน reach</li>
+      <li><strong>Guide Pool ใหญ่:</strong> 256 ไกด์ทั้งหมด + ไกด์ดี (PAEW 3,847, NICKY 3,092, JOE 4,823 bookings)</li>
+      <li><strong>B2B Partner Channel:</strong> Verrassend Thailand + TravelExperience.be (฿16-34K/booking)</li>
+      <li><strong>Tailormade Proven Model:</strong> ฿29,136/booking = 16x ของ group tour</li>
+      <li><strong>Erik (Sales Lead):</strong> ลูกค้ายุโรปชมซ้ำๆ ในรีวิว — เป็น brand asset</li>
+      <li><strong>Cancel-friendly Policy:</strong> Free cancellation 24hr — มี trust factor</li>
+    </ul>
+  </div>
+
+  <div class="swot-box w">
+    <h4>W — WEAKNESSES</h4>
+    <ul>
+      <li><strong>No Niche Identity:</strong> ไม่มีใครจดจำว่า WanderSiam = อะไร</li>
+      <li><strong>Product Concentration:</strong> Canal Tour 51% ของ booking — risk สูงมาก</li>
+      <li><strong>ไม่มี Premium Variant:</strong> ทุกทัวร์เป็น "ราคาถูก" — ไม่มีตัวเลือก mid-high end</li>
+      <li><strong>ไม่มี Food Tour, Sunrise Tour, Night Doi Suthep:</strong> 3 หมวดยอดนิยมที่ทั้งหมดมีคู่แข่ง</li>
+      <li><strong>Meeting Point ห่วย:</strong> ป้ายรถเมล์ตรงข้าม Elefin Coffee = brand damage</li>
+      <li><strong>เส้นทาง A→A:</strong> เดินเรือวนกลับ = ต้นทุนสูง</li>
+      <li><strong>ไกด์ประจำเพียง 5 จาก 256:</strong> 98% เป็น Freelance — quality control ยาก</li>
+      <li><strong>53 ไกด์ทำงานแต่ไม่อยู่ในระบบ Master:</strong> HR blind spot</li>
+      <li><strong>OTA dependency 88%:</strong> Viator + GYG ครองทั้งหมด</li>
+      <li><strong>Cancel rate Viator 14.5%:</strong> สูงกว่า GYG 9.2%</li>
+      <li><strong>ไม่มี Owned Ecosystem:</strong> ร้าน/คาเฟ่/F&B</li>
+    </ul>
+  </div>
+
+  <div class="swot-box o">
+    <h4>O — OPPORTUNITIES</h4>
+    <ul>
+      <li><strong>Multi-City Curated Journey:</strong> ตลาด 3-7 day curated trip ที่ยังว่าง</li>
+      <li><strong>Klook Channel:</strong> มี traffic เอเชีย + ยุโรปที่ Viator/GYG ไม่ครอบคลุม</li>
+      <li><strong>TripGuru Supplier Channel:</strong> สมัครเป็น supplier ใน 16 เมืองของ TripGuru</li>
+      <li><strong>Workation Long Stay European:</strong> Membership/Subscription model</li>
+      <li><strong>Wellness + Cultural Tour:</strong> Niche ใหม่ที่โตเร็ว</li>
+      <li><strong>Photography/Sunset Tour:</strong> ตลาด Instagram-driven traveler</li>
+      <li><strong>European Agency Recruit:</strong> 1000+ agencies ที่ยังไม่ติดต่อ</li>
+      <li><strong>Tailormade Scale-Up:</strong> จาก 127 bookings → 500+ ในปีหน้า</li>
+      <li><strong>Signature Guide Experience:</strong> Brand-tag ทัวร์กับชื่อไกด์ดัง (PAEW, NICKY)</li>
+      <li><strong>Direct Booking Push:</strong> จาก 2.5% → 15% ใน 18 เดือน</li>
+    </ul>
+  </div>
+
+  <div class="swot-box t">
+    <h4>T — THREATS</h4>
+    <ul>
+      <li><strong>Viator algorithm change:</strong> ถ้า demote WanderSiam = สูญเสีย 58% revenue</li>
+      <li><strong>Hidden Bangkok ขยายตัว:</strong> Hidden Bangkok Bistro เป็น proof ว่าพวกเขา invest หนัก</li>
+      <li><strong>Expique copy-cat war:</strong> หลายเจ้าลอก Night Tuk-Tuk — saturation</li>
+      <li><strong>TripGuru ขยายจาก 16 เมือง:</strong> Global brand power เพิ่มเรื่อยๆ</li>
+      <li><strong>European tourist decline -18%:</strong> ตลาดหลักหดตัว</li>
+      <li><strong>THB strength:</strong> ทำให้ tour พรีเมียมแพงขึ้นสำหรับยุโรป</li>
+      <li><strong>DIY travel content (YouTube/TikTok):</strong> ลูกค้าจัดทริปเองมากขึ้น</li>
+      <li><strong>Klook + Airbnb Experiences:</strong> ช่องทางใหม่ที่เข้ามาเปลี่ยน market</li>
+      <li><strong>OTA Commission เพิ่ม:</strong> Viator/GYG อาจเพิ่ม fee 20% → 25-30%</li>
+      <li><strong>Bangkok Food Tours + Vanguards:</strong> สองเจ้านี้ครองตลาด premium ที่ WS อยากเข้า</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card purple">
+  <h3><span class="h3-num">/02</span>SO/WO/ST/WT Strategy Matrix</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th></th><th>OPPORTUNITIES</th><th>THREATS</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="brand">STRENGTHS</td>
+          <td><strong class="green-text">SO Strategy (เร่ง):</strong><br>ใช้ Multi-City presence + B2B partner ผลักดัน "WanderSiam Thailand Journey 5-Day" เข้าตลาด European agencies ที่ยังไม่ contact</td>
+          <td><strong class="gold-text">ST Strategy (ป้องกัน):</strong><br>ใช้ Tailormade margin + ไกด์เก่ง สร้าง Premium Brand เพื่อหนีการแข่งราคา + ลดความเสี่ยงจาก OTA algorithm</td>
+        </tr>
+        <tr>
+          <td class="brand">WEAKNESSES</td>
+          <td><strong class="purple-text">WO Strategy (พัฒนา):</strong><br>เปิด Food Tour + Sunrise Doi Suthep + Premium Canal Variant เพื่อปิด gap + เข้า Klook/TripGuru channel เพื่อลด OTA dependency</td>
+          <td><strong class="red-text">WT Strategy (เลี่ยง):</strong><br>ลดทัวร์ "ขยะ" 86 รายการ + Re-brand จุดนัดพบ + ตั้ง minimum 3 pax สำหรับ vehicle tours + แก้ Meeting point</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</div>
+
+<!-- ========== ACTION PLAN ========== -->
+<div id="action" class="section">
+
+<div class="card gold">
+  <h3><span class="h3-num">/01</span>Strategic Action Plan — 90 วันแรก</h3>
+</div>
+
+<div class="card red">
+  <h3>🚨 PHASE 1 (เดือน 1) — Stop the Bleeding</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Action</th><th>Owner</th><th>Cost</th><th>Expected Impact</th></tr></thead>
+      <tbody>
+        <tr><td class="brand">Archive 86 zombie tours</td><td>Product</td><td>฿0</td><td class="green-text">OTA algorithm boost</td></tr>
+        <tr><td class="brand">ขึ้นราคา Doi Suthep ฿972 → ฿1,200 (รวมค่าเข้าวัด)</td><td>Pricing</td><td>฿0</td><td class="green-text">+25% margin/booking</td></tr>
+        <tr><td class="brand">เปลี่ยน Meeting Point Canal Tour เป็นร้านกาแฟ partner</td><td>Ops</td><td>฿5K/เดือน</td><td class="green-text">ลด complaint + brand boost</td></tr>
+        <tr><td class="brand">ตั้ง minimum 3 pax สำหรับทัวร์ใช้รถทั้งหมด</td><td>Ops</td><td>฿0</td><td class="green-text">หยุดขาดทุน solo</td></tr>
+        <tr><td class="brand">Update 53 ไกด์ที่ทำงานแต่ไม่อยู่ใน Master</td><td>HR</td><td>฿0</td><td class="green-text">Quality control</td></tr>
+        <tr><td class="brand">เปิดบัญชี Klook supplier</td><td>Sales</td><td>฿0</td><td class="green-text">Channel diversification</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card purple">
+  <h3>🚀 PHASE 2 (เดือน 2) — Launch New Products</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Product ใหม่</th><th>ราคาเป้าหมาย</th><th>คู่แข่ง</th><th>ความได้เปรียบของ WS</th></tr></thead>
+      <tbody>
+        <tr><td class="brand">Bangkok Street Food Tour by Tuk-Tuk</td><td>฿2,500</td><td>Expique ฿3,200, Bangkok Food Tours ฿2,800</td><td class="green-text">ราคาถูกกว่า 20% + ขายเป็น add-on</td></tr>
+        <tr><td class="brand">Doi Suthep Sunrise + Almsgiving</td><td>฿1,500</td><td>TripGuru ฿1,015</td><td class="green-text">มี element ตักบาตร + ไกด์ที่เคยบวช</td></tr>
+        <tr><td class="brand">Canal Sunset + Wine Tasting</td><td>฿2,200</td><td>Hidden Bangkok ฿1,700 (sunset only)</td><td class="green-text">เพิ่ม element wine = premium</td></tr>
+        <tr><td class="brand">Bangkok Wellness Discovery (Wat Pho Massage + Meditation)</td><td>฿3,800</td><td>ไม่มีคู่แข่งโดยตรง</td><td class="green-text">First mover</td></tr>
+        <tr><td class="brand">Bangkok 360° Photography Tour (Golden Hour)</td><td>฿3,500</td><td>ไม่มีคู่แข่งโดยตรง</td><td class="green-text">First mover + IG marketing</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card green">
+  <h3>📈 PHASE 3 (เดือน 3) — Build Premium Brand</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Initiative</th><th>Target</th><th>Why It Matters</th></tr></thead>
+      <tbody>
+        <tr><td class="brand">เปิด "WanderSiam Signature Experience"</td><td>10 ทัวร์ tagged กับชื่อไกด์ (PAEW, NICKY, JOE)</td><td>เลียนแบบ Bangkok Vanguards positioning ที่ขายไกด์ ไม่ใช่ทัวร์</td></tr>
+        <tr><td class="brand">Launch "Thailand Curated Journey 5-Day"</td><td>BKK+CM+Krabi at ฿45,000/คน</td><td>ใช้ multi-city advantage + B2B channel</td></tr>
+        <tr><td class="brand">B2B Outreach Campaign</td><td>50 European agencies ใน 90 วัน</td><td>ใช้ Erik เป็น face — ลด OTA dependency</td></tr>
+        <tr><td class="brand">Direct Booking Push (Website + IG)</td><td>เพิ่ม direct booking จาก 2.5% → 8%</td><td>ลด commission cost ฿2-5M/ปี</td></tr>
+        <tr><td class="brand">CRM/Loyalty Program "Insider Pass"</td><td>1,000 members ใน 6 เดือน</td><td>Long-stay European + Repeat customer</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card gold">
+  <h3><span class="h3-num">/02</span>Expected Financial Impact (12 เดือน)</h3>
+  <div class="chart-box"><canvas id="impactChart" height="280"></canvas></div>
+  <p class="note">Baseline = ปี 2568, ทั้งหมดเป็นการคาดการณ์จากสมมติฐาน — ตัวเลขจริงขึ้นกับการ execute</p>
+</div>
+
+</div>
+
+<div class="footer">
+  Deep Research Dashboard | สรุปจาก Viator + GetYourGuide + TripAdvisor + Klook + Bookmundi + tuktuks.com + ข้อมูลภายใน WanderSiam<br>
+  ข้อมูล ณ พฤษภาคม 2569 — Prepared as CEO Briefing
+</div>
+
+</div>
+
+<script>
+const G=' #40bbf0',R='#e04050',Gr='#30c060',B='#4090e0',P='#a060d0',C='#40d0c0',O='#f0a030',PK='#e060a0';
+let inits={};
+
+function showTab(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  setTimeout(initCharts,80);
+}
+
+function initCharts(){
+  // Position Map (Bubble)
+  if(!inits.pos && document.getElementById('posMap')?.offsetParent){
+    inits.pos=new Chart(document.getElementById('posMap'),{
+      type:'bubble',
+      data:{datasets:[
+        {label:'Hidden Bangkok',data:[{x:85,y:55,r:18}],backgroundColor:R},
+        {label:'Expique',data:[{x:90,y:75,r:14}],backgroundColor:O},
+        {label:'TripGuru',data:[{x:75,y:35,r:16}],backgroundColor:P},
+        {label:'Bangkok Vanguards',data:[{x:95,y:95,r:10}],backgroundColor:PK},
+        {label:'Take Me Tour',data:[{x:65,y:55,r:10}],backgroundColor:C},
+        {label:'Bangkok Food Tours',data:[{x:80,y:70,r:9}],backgroundColor:'#80b0e0'},
+        {label:'WanderSiam ★',data:[{x:35,y:30,r:20}],backgroundColor:G}
+      ]},
+      options:{responsive:true,scales:{
+        x:{title:{display:true,text:'Innovation / Niche Identity →',color:'#8a9aba',font:{family:'Sarabun'}},min:0,max:100,grid:{color:'#1a2540'},ticks:{color:'#6a7a9a',font:{family:'Sarabun'}}},
+        y:{title:{display:true,text:'Average Ticket Price (฿)→',color:'#8a9aba',font:{family:'Sarabun'}},min:0,max:100,grid:{color:'#1a2540'},ticks:{color:'#6a7a9a',font:{family:'Sarabun'},callback:v=>v*100+'฿'}}},
+        plugins:{legend:{labels:{color:'#c0cce0',font:{family:'Sarabun',size:11}}}}}
+    });
+  }
+  
+  // Review chart
+  if(!inits.rev && document.getElementById('reviewChart')?.offsetParent){
+    inits.rev=new Chart(document.getElementById('reviewChart'),{
+      type:'bar',
+      data:{
+        labels:['Canal Tour','Tuk-Tuk Night','Doi Suthep','Food Tour','Multi-Day','Tailormade'],
+        datasets:[
+          {label:'WanderSiam',data:[6400,500,895,0,300,127],backgroundColor:G},
+          {label:'Hidden Bangkok',data:[1644,0,0,400,0,0],backgroundColor:R},
+          {label:'Expique',data:[0,4185,0,1500,0,0],backgroundColor:O},
+          {label:'TripGuru',data:[0,0,1025,0,0,0],backgroundColor:P},
+          {label:'Bangkok Vanguards',data:[0,0,0,200,250,800],backgroundColor:PK}
+        ]
+      },
+      options:{responsive:true,scales:{x:{grid:{color:'#1a2540'},ticks:{color:'#8a9aba',font:{family:'Sarabun'}}},y:{grid:{color:'#1a2540'},ticks:{color:'#6a7a9a',font:{family:'Sarabun'}}}},plugins:{legend:{labels:{color:'#8a9aba',font:{family:'Sarabun'}}}}}
+    });
+  }
+
+  // Hidden insight 1
+  if(!inits.h1 && document.getElementById('hidden1')?.offsetParent){
+    inits.h1=new Chart(document.getElementById('hidden1'),{
+      type:'bar',
+      data:{
+        labels:['ราคาบน Viator','ราคาขายจริง+Upsell+F&B'],
+        datasets:[{label:'Hidden Bangkok (จริง)',data:[35,95],backgroundColor:[R,Gr]}]
+      },
+      options:{indexAxis:'y',responsive:true,scales:{x:{grid:{color:'#1a2540'},ticks:{color:'#6a7a9a',font:{family:'Sarabun'},callback:v=>'$'+v}},y:{grid:{display:false},ticks:{color:'#c0cce0',font:{family:'Sarabun'}}}},plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>'$'+ctx.raw}}}}
+    });
+  }
+
+  // Niche Map
+  if(!inits.nm && document.getElementById('nichMap')?.offsetParent){
+    inits.nm=new Chart(document.getElementById('nichMap'),{
+      type:'radar',
+      data:{
+        labels:['Canal Specialist','Vehicle Tours','Food Specialist','Cultural Award','Custom Ultra-Premium','Multi-City Journey','Wellness','Photography'],
+        datasets:[
+          {label:'Hidden Bangkok',data:[95,15,30,20,30,5,5,40],borderColor:R,backgroundColor:'rgba(224,64,80,.08)',borderWidth:2},
+          {label:'TripGuru',data:[10,90,30,40,30,40,30,30],borderColor:P,backgroundColor:'rgba(160,96,208,.08)',borderWidth:2},
+          {label:'Expique',data:[20,30,60,95,40,10,5,50],borderColor:O,backgroundColor:'rgba(240,160,48,.08)',borderWidth:2},
+          {label:'Bangkok Vanguards',data:[40,30,50,40,95,30,20,30],borderColor:PK,backgroundColor:'rgba(224,96,160,.08)',borderWidth:2},
+          {label:'WanderSiam (ปัจจุบัน)',data:[40,40,5,30,30,50,5,5],borderColor:G,backgroundColor:'rgba(240,192,64,.15)',borderWidth:2.5},
+          {label:'WanderSiam (เสนอ)',data:[60,60,40,30,70,90,80,75],borderColor:'#60ffaa',borderDash:[5,5],backgroundColor:'rgba(96,255,170,.05)',borderWidth:2}
+        ]
+      },
+      options:{responsive:true,scales:{r:{grid:{color:'#1a2540'},pointLabels:{color:'#c0cce0',font:{family:'Sarabun',size:10}},angleLines:{color:'#1a2540'},ticks:{display:false},suggestedMin:0,suggestedMax:100}},plugins:{legend:{labels:{color:'#8a9aba',font:{family:'Sarabun',size:11}}}}}
+    });
+  }
+
+  // Impact chart
+  if(!inits.imp && document.getElementById('impactChart')?.offsetParent){
+    inits.imp=new Chart(document.getElementById('impactChart'),{
+      type:'bar',
+      data:{
+        labels:['Baseline 2568','After Phase 1','After Phase 2','After Phase 3'],
+        datasets:[
+          {label:'Group Tour Revenue (฿M)',data:[96,98,105,115],backgroundColor:G,borderRadius:4},
+          {label:'Tailormade Revenue (฿M)',data:[4,5,12,25],backgroundColor:P,borderRadius:4},
+          {label:'B2B Revenue (฿M)',data:[3,4,8,15],backgroundColor:B,borderRadius:4},
+          {label:'Direct Booking (฿M)',data:[2,3,7,12],backgroundColor:Gr,borderRadius:4}
+        ]
+      },
+      options:{responsive:true,scales:{x:{stacked:true,grid:{color:'#1a2540'},ticks:{color:'#8a9aba',font:{family:'Sarabun'}}},y:{stacked:true,grid:{color:'#1a2540'},ticks:{color:'#6a7a9a',font:{family:'Sarabun'},callback:v=>'฿'+v+'M'}}},plugins:{legend:{labels:{color:'#8a9aba',font:{family:'Sarabun'}}}}}
+    });
+  }
+}
+
+window.addEventListener('load',()=>setTimeout(initCharts,150));
+</script>
 </body>
-</html>F
+</html>
